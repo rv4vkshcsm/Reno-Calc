@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fixer Upper Cost Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --kg-charcoal:#3F3F3F;
+      --kg-onyx:#333742;
+      --kg-blue:#405C71;
+      --kg-light:#E8E8E8;
+      --kg-white:#FFFFFF;
+      --kg-bg:#F7F7F5;
+      --kg-line:#DADDE2;
+      --kg-muted:#69707A;
+      --kg-good-bg:#ECF2F6;
+      --kg-good:#2F536C;
+      --kg-warn-bg:#F8F0E6;
+      --kg-warn:#8A5B20;
+      --kg-bad-bg:#F8EAEA;
+      --kg-bad:#8A2F2F;
+      --shadow:0 18px 42px rgba(51,55,66,.08);
+      --radius-xl:24px;
+      --radius-lg:18px;
+      --radius-md:14px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:"Montserrat",Arial,sans-serif;
+      background:linear-gradient(180deg,#f4f4f2 0%,#fafafa 100%);
+      color:var(--kg-charcoal);
+      line-height:1.5;
+    }
+
+    .wrap{
+      max-width:1240px;
+      margin:0 auto;
+      padding:24px 18px 42px;
+    }
+
+    .hero{
+      background:
+        linear-gradient(135deg, rgba(64,92,113,.08), rgba(255,255,255,.75)),
+        var(--kg-white);
+      border:1px solid var(--kg-line);
+      border-radius:30px;
+      box-shadow:var(--shadow);
+      padding:28px 24px 24px;
+      margin-bottom:20px;
+    }
+
+    .eyebrow{
+      display:inline-block;
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      color:var(--kg-blue);
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-family:"Cormorant Garamond",serif;
+      font-size:clamp(42px,7vw,72px);
+      line-height:.95;
+      color:var(--kg-onyx);
+      letter-spacing:-.02em;
+      font-weight:600;
+    }
+
+    .sub{
+      margin:0;
+      max-width:900px;
+      font-size:16px;
+      color:var(--kg-muted);
+    }
+
+    .hero-pills{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+
+    .pill{
+      border:1px solid var(--kg-line);
+      background:rgba(255,255,255,.86);
+      border-radius:999px;
+      padding:9px 13px;
+      font-size:12px;
+      font-weight:600;
+      color:var(--kg-onyx);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:20px;
+    }
+
+    .card{
+      background:var(--kg-white);
+      border:1px solid var(--kg-line);
+      border-radius:var(--radius-xl);
+      box-shadow:var(--shadow);
+      padding:22px 20px;
+    }
+
+    .card h2{
+      margin:0 0 12px;
+      font-family:"Cormorant Garamond",serif;
+      font-size:34px;
+      line-height:1.05;
+      color:var(--kg-onyx);
+      font-weight:600;
+    }
+
+    .section-title{
+      margin:18px 0 10px;
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      color:var(--kg-blue);
+      font-weight:700;
+    }
+
+    .fields{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+
+    .field.full{grid-column:1/-1}
+
+    label{
+      font-size:12px;
+      font-weight:700;
+      color:var(--kg-onyx);
+      letter-spacing:.01em;
+    }
+
+    input{
+      width:100%;
+      border:1px solid var(--kg-line);
+      border-radius:14px;
+      padding:13px 14px;
+      background:#fff;
+      color:var(--kg-charcoal);
+      font-family:"Montserrat",Arial,sans-serif;
+      font-size:15px;
+      outline:none;
+      transition:border-color .2s, box-shadow .2s, transform .08s;
+    }
+
+    input:focus{
+      border-color:var(--kg-blue);
+      box-shadow:0 0 0 4px rgba(64,92,113,.12);
+    }
+
+    .hint{
+      font-size:12px;
+      color:var(--kg-muted);
+    }
+
+    .scope-wrap{
+      overflow:auto;
+      border:1px solid var(--kg-line);
+      border-radius:18px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:14px;
+      background:#fff;
+    }
+
+    th,td{
+      padding:12px 10px;
+      border-top:1px solid #ECEEF1;
+      vertical-align:middle;
+      text-align:left;
+    }
+
+    thead th{
+      border-top:0;
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      color:var(--kg-blue);
+      font-weight:700;
+      background:#FAFAFB;
+      position:sticky;
+      top:0;
+      z-index:1;
+    }
+
+    .scope-name{
+      min-width:230px;
+      font-weight:600;
+      color:var(--kg-onyx);
+    }
+
+    .scope-small{
+      display:block;
+      margin-top:4px;
+      font-size:11px;
+      line-height:1.4;
+      color:var(--kg-muted);
+      font-weight:500;
+    }
+
+    .check{
+      width:18px;
+      height:18px;
+      accent-color:var(--kg-blue);
+    }
+
+    .qty{
+      width:92px;
+      padding:9px 10px;
+      border-radius:10px;
+      font-size:14px;
+    }
+
+    .rate-grid{
+      display:flex;
+      flex-direction:column;
+      gap:3px;
+      min-width:130px;
+      font-size:12px;
+      color:var(--kg-muted);
+      font-variant-numeric:tabular-nums;
+    }
+
+    .rate-grid strong{
+      color:var(--kg-onyx);
+      font-weight:700;
+    }
+
+    .flag{
+      border-radius:18px;
+      padding:15px 16px;
+      font-weight:700;
+      margin-bottom:16px;
+      border:1px solid transparent;
+    }
+
+    .flag.good{
+      background:var(--kg-good-bg);
+      color:var(--kg-good);
+      border-color:rgba(47,83,108,.18);
+    }
+
+    .flag.warn{
+      background:var(--kg-warn-bg);
+      color:var(--kg-warn);
+      border-color:rgba(138,91,32,.18);
+    }
+
+    .flag.bad{
+      background:var(--kg-bad-bg);
+      color:var(--kg-bad);
+      border-color:rgba(138,47,47,.18);
+    }
+
+    .decision-copy{
+      font-size:13px;
+      font-weight:500;
+      margin-top:6px;
+      line-height:1.45;
+    }
+
+    .kpis{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+      margin-bottom:16px;
+    }
+
+    .kpi{
+      border:1px solid var(--kg-line);
+      border-radius:18px;
+      padding:16px;
+      background:linear-gradient(180deg,#FFF 0%,#FBFBFC 100%);
+    }
+
+    .kpi-label{
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.13em;
+      color:var(--kg-blue);
+      font-weight:700;
+      margin-bottom:7px;
+    }
+
+    .kpi-value{
+      font-family:"Cormorant Garamond",serif;
+      font-size:clamp(28px,3.2vw,38px);
+      line-height:1.02;
+      color:var(--kg-onyx);
+      font-weight:600;
+    }
+
+    .kpi-sub{
+      margin-top:6px;
+      color:var(--kg-muted);
+      font-size:12px;
+    }
+
+    .scenario-wrap{
+      overflow:auto;
+      border:1px solid var(--kg-line);
+      border-radius:18px;
+      margin-top:8px;
+    }
+
+    .scenario td:nth-child(2),
+    .scenario td:nth-child(3),
+    .scenario td:nth-child(4){
+      text-align:right;
+      font-variant-numeric:tabular-nums;
+      white-space:nowrap;
+    }
+
+    .scenario .total td{
+      font-weight:700;
+      color:var(--kg-onyx);
+    }
+
+    .mini-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .mini-card{
+      border:1px solid var(--kg-line);
+      border-radius:18px;
+      padding:15px;
+      background:#fff;
+    }
+
+    .mini-title{
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.13em;
+      color:var(--kg-blue);
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    .mini-value{
+      font-family:"Cormorant Garamond",serif;
+      font-size:30px;
+      line-height:1;
+      color:var(--kg-onyx);
+    }
+
+    .mini-sub{
+      margin-top:6px;
+      color:var(--kg-muted);
+      font-size:12px;
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:16px;
+    }
+
+    button{
+      border:0;
+      border-radius:14px;
+      padding:13px 16px;
+      font-family:"Montserrat",Arial,sans-serif;
+      font-size:13px;
+      font-weight:700;
+      cursor:pointer;
+      transition:opacity .2s, transform .08s ease;
+    }
+
+    button:hover{opacity:.96}
+    button:active{transform:translateY(1px)}
+
+    .btn-primary{
+      background:var(--kg-onyx);
+      color:#fff;
+    }
+
+    .btn-secondary{
+      background:var(--kg-light);
+      color:var(--kg-onyx);
+    }
+
+    .foot-note{
+      margin-top:14px;
+      color:var(--kg-muted);
+      font-size:12px;
+      line-height:1.55;
+    }
+
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+      .fields{grid-template-columns:1fr}
+    }
+
+    @media (max-width: 680px){
+      .wrap{padding:14px 12px 28px}
+      .hero{padding:20px 16px 18px}
+      .card{padding:18px 14px}
+      .kpis{grid-template-columns:1fr}
+      .mini-grid{grid-template-columns:1fr}
+      th,td{padding:10px 8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Toronto fixer upper calculator</div>
+      <h1>Know the real numbers before you offer.</h1>
+      <p class="sub">Estimate renovation spend across low, base, and high scenarios. See your total all-in budget, equity cushion, cash needed before renovation, and a recommended max offer so you can pressure-test a deal before you buy.</p>
+      <div class="hero-pills">
+        <div class="pill">Low / Base / High modeling</div>
+        <div class="pill">Decision engine built in</div>
+        <div class="pill">Squarespace-ready embed</div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Property inputs</h2>
+
+        <div class="section-title">Core assumptions</div>
+        <div class="fields">
+          <div class="field">
+            <label for="purchasePrice">Purchase price</label>
+            <input id="purchasePrice" type="number" step="1000" value="1050000" />
+          </div>
+          <div class="field">
+            <label for="targetBudget">Target all-in budget</label>
+            <input id="targetBudget" type="number" step="1000" value="1250000" />
+          </div>
+          <div class="field">
+            <label for="arv">Estimated after-renovation value</label>
+            <input id="arv" type="number" step="1000" value="1325000" />
+          </div>
+          <div class="field">
+            <label for="downPaymentPct">Down payment %</label>
+            <input id="downPaymentPct" type="number" step="0.01" value="20" />
+          </div>
+          <div class="field">
+            <label for="closingCostsPct">Closing costs % of purchase</label>
+            <input id="closingCostsPct" type="number" step="0.01" value="2" />
+          </div>
+          <div class="field">
+            <label for="contingencyPct">Contingency %</label>
+            <input id="contingencyPct" type="number" step="0.01" value="15" />
+          </div>
+          <div class="field">
+            <label for="propertySize">Main living area (sq ft)</label>
+            <input id="propertySize" type="number" step="10" value="1600" />
+          </div>
+          <div class="field">
+            <label for="basementSize">Basement area (sq ft)</label>
+            <input id="basementSize" type="number" step="10" value="700" />
+          </div>
+          <div class="field full">
+            <label for="carryingBuffer">Carrying / overlap buffer</label>
+            <input id="carryingBuffer" type="number" step="500" value="5000" />
+            <div class="hint">Use this for overlap, temporary housing, storage, rate cushion, or unexpected move-related costs.</div>
+          </div>
+        </div>
+
+        <div class="section-title">Renovation scope</div>
+        <div class="scope-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Include</th>
+                <th>Qty</th>
+                <th>Rates</th>
+                <th>Unit</th>
+              </tr>
+            </thead>
+            <tbody id="scopeBody"></tbody>
+          </table>
+        </div>
+
+        <div class="actions">
+          <button class="btn-primary" id="resetBtn" type="button">Reset defaults</button>
+          <button class="btn-secondary" id="copyBtn" type="button">Copy summary</button>
+        </div>
+
+        <div class="foot-note">Tip: use the high scenario as the stress test. If the deal only works under the low case, it probably does not really work.</div>
+      </section>
+
+      <aside class="card">
+        <h2>Decision dashboard</h2>
+
+        <div id="flag" class="flag good">
+          Strong opportunity
+          <div id="decisionCopy" class="decision-copy">All three scenarios fit within budget and preserve upside.</div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="kpi-label">Recommended max offer</div>
+            <div class="kpi-value" id="maxOffer">$0</div>
+            <div class="kpi-sub">Based on your target all-in budget and the base-case renovation scope.</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Base-case all-in investment</div>
+            <div class="kpi-value" id="allInBaseHeadline">$0</div>
+            <div class="kpi-sub">Purchase, closing, carrying, renovation, and contingency.</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Base-case equity cushion</div>
+            <div class="kpi-value" id="equityBaseHeadline">$0</div>
+            <div class="kpi-sub">Estimated after-renovation value minus total base-case investment.</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">High-case risk gap</div>
+            <div class="kpi-value" id="highGapHeadline">$0</div>
+            <div class="kpi-sub">How far above or below your target budget the high case lands.</div>
+          </div>
+        </div>
+
+        <div class="mini-grid">
+          <div class="mini-card">
+            <div class="mini-title">Cash needed before renovation</div>
+            <div class="mini-value" id="cashBeforeReno">$0</div>
+            <div class="mini-sub">Down payment plus estimated closing costs.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-title">Closing costs estimate</div>
+            <div class="mini-value" id="closingCostsAmt">$0</div>
+            <div class="mini-sub">Based on the purchase price and your closing-cost input.</div>
+          </div>
+        </div>
+
+        <div class="section-title">Scenario comparison</div>
+        <div class="scenario-wrap">
+          <table class="scenario">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Low</th>
+                <th>Base</th>
+                <th>High</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Renovation cost</td><td id="renoLow">$0</td><td id="renoBase">$0</td><td id="renoHigh">$0</td></tr>
+              <tr><td>Contingency</td><td id="contLow">$0</td><td id="contBase">$0</td><td id="contHigh">$0</td></tr>
+              <tr><td>Carrying / overlap buffer</td><td id="carryLow">$0</td><td id="carryBase">$0</td><td id="carryHigh">$0</td></tr>
+              <tr><td>Closing costs</td><td id="closeLow">$0</td><td id="closeBase">$0</td><td id="closeHigh">$0</td></tr>
+              <tr><td>Purchase price</td><td id="purchaseLow">$0</td><td id="purchaseBase">$0</td><td id="purchaseHigh">$0</td></tr>
+              <tr class="total"><td>Total all-in investment</td><td id="allInLow">$0</td><td id="allInBase">$0</td><td id="allInHigh">$0</td></tr>
+              <tr><td>Budget gap</td><td id="gapLow">$0</td><td id="gapBase">$0</td><td id="gapHigh">$0</td></tr>
+              <tr><td>Equity cushion vs ARV</td><td id="equityLow">$0</td><td id="equityBase">$0</td><td id="equityHigh">$0</td></tr>
+              <tr><td>ARV / all-in multiple</td><td id="multipleLow">0.00x</td><td id="multipleBase">0.00x</td><td id="multipleHigh">0.00x</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const scopeDefaults = [
+      { key:'cosmetic', name:'Cosmetic whole-home refresh', low:70, base:110, high:150, unit:'$/sq ft', qtyFrom:'propertySize', include:0 },
+      { key:'gut', name:'Full-gut whole-home renovation', low:180, base:280, high:360, unit:'$/sq ft', qtyFrom:'propertySize', include:0 },
+      { key:'kitchen', name:'Kitchen renovation', low:30000, base:55000, high:85000, unit:'$/project', qty:1, include:1 },
+      { key:'bathroom', name:'Bathroom renovation', low:15000, base:22000, high:32000, unit:'$/project', qty:2, include:1 },
+      { key:'powder', name:'Powder room refresh', low:7000, base:12000, high:17000, unit:'$/project', qty:1, include:0 },
+      { key:'basement', name:'Basement finish', low:45, base:70, high:100, unit:'$/sq ft', qtyFrom:'basementSize', include:0 },
+      { key:'flooring', name:'Flooring replacement', low:8, base:14, high:20, unit:'$/sq ft', qtyFrom:'propertySize', include:1 },
+      { key:'painting', name:'Interior painting', low:4, base:7, high:10, unit:'$/sq ft', qtyFrom:'propertySize', include:1 },
+      { key:'roof', name:'Roof replacement', low:12000, base:18000, high:26000, unit:'$/project', qty:1, include:0 },
+      { key:'windows', name:'Window replacement', low:900, base:1400, high:1900, unit:'$/window', qty:8, include:0 },
+      { key:'electrical', name:'Electrical panel / rewire', low:8000, base:15000, high:24000, unit:'$/project', qty:1, include:0 },
+      { key:'plumbing', name:'Plumbing update', low:6000, base:12000, high:18000, unit:'$/project', qty:1, include:0 },
+      { key:'hvac', name:'Furnace + AC replacement', low:9000, base:14000, high:21000, unit:'$/project', qty:1, include:0 },
+      { key:'wall', name:'Load-bearing wall removal', low:5000, base:12000, high:22000, unit:'$/wall', qty:1, include:0 },
+      { key:'permits', name:'Permit + drawings package', low:2500, base:6000, high:12000, unit:'$/project', qty:1, include:1 }
+    ];
+
+    const els = {
+      purchasePrice: document.getElementById('purchasePrice'),
+      targetBudget: document.getElementById('targetBudget'),
+      arv: document.getElementById('arv'),
+      downPaymentPct: document.getElementById('downPaymentPct'),
+      closingCostsPct: document.getElementById('closingCostsPct'),
+      contingencyPct: document.getElementById('contingencyPct'),
+      propertySize: document.getElementById('propertySize'),
+      basementSize: document.getElementById('basementSize'),
+      carryingBuffer: document.getElementById('carryingBuffer'),
+      scopeBody: document.getElementById('scopeBody'),
+
+      flag: document.getElementById('flag'),
+      decisionCopy: document.getElementById('decisionCopy'),
+
+      maxOffer: document.getElementById('maxOffer'),
+      allInBaseHeadline: document.getElementById('allInBaseHeadline'),
+      equityBaseHeadline: document.getElementById('equityBaseHeadline'),
+      highGapHeadline: document.getElementById('highGapHeadline'),
+      cashBeforeReno: document.getElementById('cashBeforeReno'),
+      closingCostsAmt: document.getElementById('closingCostsAmt'),
+
+      renoLow: document.getElementById('renoLow'),
+      renoBase: document.getElementById('renoBase'),
+      renoHigh: document.getElementById('renoHigh'),
+      contLow: document.getElementById('contLow'),
+      contBase: document.getElementById('contBase'),
+      contHigh: document.getElementById('contHigh'),
+      carryLow: document.getElementById('carryLow'),
+      carryBase: document.getElementById('carryBase'),
+      carryHigh: document.getElementById('carryHigh'),
+      closeLow: document.getElementById('closeLow'),
+      closeBase: document.getElementById('closeBase'),
+      closeHigh: document.getElementById('closeHigh'),
+      purchaseLow: document.getElementById('purchaseLow'),
+      purchaseBase: document.getElementById('purchaseBase'),
+      purchaseHigh: document.getElementById('purchaseHigh'),
+      allInLow: document.getElementById('allInLow'),
+      allInBase: document.getElementById('allInBase'),
+      allInHigh: document.getElementById('allInHigh'),
+      gapLow: document.getElementById('gapLow'),
+      gapBase: document.getElementById('gapBase'),
+      gapHigh: document.getElementById('gapHigh'),
+      equityLow: document.getElementById('equityLow'),
+      equityBase: document.getElementById('equityBase'),
+      equityHigh: document.getElementById('equityHigh'),
+      multipleLow: document.getElementById('multipleLow'),
+      multipleBase: document.getElementById('multipleBase'),
+      multipleHigh: document.getElementById('multipleHigh'),
+
+      resetBtn: document.getElementById('resetBtn'),
+      copyBtn: document.getElementById('copyBtn')
+    };
+
+    function money(n){
+      return new Intl.NumberFormat('en-CA', {
+        style:'currency',
+        currency:'CAD',
+        maximumFractionDigits:0
+      }).format(Number(n || 0));
+    }
+
+    function plainMoney(n){
+      const abs = Math.abs(Number(n || 0));
+      const formatted = money(abs);
+      return Number(n || 0) < 0 ? `-${formatted}` : formatted;
+    }
+
+    function multiple(n){
+      return `${(Number(n || 0)).toFixed(2)}x`;
+    }
+
+    function number(v){
+      return Number(v || 0);
+    }
+
+    function getInputValue(id){
+      return number(els[id].value);
+    }
+
+    function getDynamicQty(item){
+      if(item.qtyFrom) return getInputValue(item.qtyFrom);
+      return item.qty ?? 1;
+    }
+
+    function buildScopeTable(){
+      els.scopeBody.innerHTML = '';
+      scopeDefaults.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="scope-name">
+            ${item.name}
+            <span class="scope-small">Low ${money(item.low)} · Base ${money(item.base)} · High ${money(item.high)}</span>
+          </td>
+          <td><input class="check" type="checkbox" data-role="include" data-key="${item.key}" ${item.include ? 'checked' : ''}></td>
+          <td><input class="qty" type="number" min="0" step="1" data-role="qty" data-key="${item.key}" value="${getDynamicQty(item)}"></td>
+          <td>
+            <div class="rate-grid">
+              <div>Low <strong>${money(item.low)}</strong></div>
+              <div>Base <strong>${money(item.base)}</strong></div>
+              <div>High <strong>${money(item.high)}</strong></div>
+            </div>
+          </td>
+          <td>${item.unit}</td>
+        `;
+        els.scopeBody.appendChild(tr);
+      });
+    }
+
+    function getScopeState(){
+      return scopeDefaults.map(item => {
+        const includeEl = els.scopeBody.querySelector(`[data-role="include"][data-key="${item.key}"]`);
+        const qtyEl = els.scopeBody.querySelector(`[data-role="qty"][data-key="${item.key}"]`);
+        return {
+          ...item,
+          include: includeEl?.checked ? 1 : 0,
+          qty: number(qtyEl?.value)
+        };
+      });
+    }
+
+    function updateLinkedQuantities(){
+      scopeDefaults.forEach(item => {
+        if(!item.qtyFrom) return;
+        const qtyEl = els.scopeBody.querySelector(`[data-role="qty"][data-key="${item.key}"]`);
+        if(qtyEl && document.activeElement !== qtyEl){
+          qtyEl.value = getDynamicQty(item);
+        }
+      });
+    }
+
+    function setFlag(title, copy, cls){
+      els.flag.className = `flag ${cls}`;
+      els.flag.innerHTML = `${title}<div id="decisionCopy" class="decision-copy">${copy}</div>`;
+    }
+
+    function calculate(){
+      updateLinkedQuantities();
+
+      const purchasePrice = getInputValue('purchasePrice');
+      const targetBudget = getInputValue('targetBudget');
+      const arv = getInputValue('arv');
+      const downPaymentPct = getInputValue('downPaymentPct') / 100;
+      const closingCostsPct = getInputValue('closingCostsPct') / 100;
+      const contingencyPct = getInputValue('contingencyPct') / 100;
+      const carryingBuffer = getInputValue('carryingBuffer');
+
+      const downPaymentAmt = purchasePrice * downPaymentPct;
+      const closingCostsAmt = purchasePrice * closingCostsPct;
+      const cashBeforeReno = downPaymentAmt + closingCostsAmt;
+
+      const scopeState = getScopeState();
+
+      const renoLow = scopeState.reduce((sum, item) => sum + (item.include ? item.qty * item.low : 0), 0);
+      const renoBase = scopeState.reduce((sum, item) => sum + (item.include ? item.qty * item.base : 0), 0);
+      const renoHigh = scopeState.reduce((sum, item) => sum + (item.include ? item.qty * item.high : 0), 0);
+
+      const contLow = renoLow * contingencyPct;
+      const contBase = renoBase * contingencyPct;
+      const contHigh = renoHigh * contingencyPct;
+
+      const allInLow = purchasePrice + closingCostsAmt + carryingBuffer + renoLow + contLow;
+      const allInBase = purchasePrice + closingCostsAmt + carryingBuffer + renoBase + contBase;
+      const allInHigh = purchasePrice + closingCostsAmt + carryingBuffer + renoHigh + contHigh;
+
+      const gapLow = targetBudget - allInLow;
+      const gapBase = targetBudget - allInBase;
+      const gapHigh = targetBudget - allInHigh;
+
+      const equityLow = arv - allInLow;
+      const equityBase = arv - allInBase;
+      const equityHigh = arv - allInHigh;
+
+      const multipleLow = allInLow ? arv / allInLow : 0;
+      const multipleBase = allInBase ? arv / allInBase : 0;
+      const multipleHigh = allInHigh ? arv / allInHigh : 0;
+
+      const maxOffer = targetBudget - (renoBase + contBase + carryingBuffer + closingCostsAmt);
+      const highRiskGap = gapHigh;
+
+      if (gapHigh >= 0 && equityHigh > 0) {
+        setFlag(
+          'Strong opportunity',
+          'All three scenarios fit within budget and the high case still preserves equity. This is the healthiest profile.',
+          'good'
+        );
+      } else if (gapBase >= 0 && gapHigh < 0) {
+        setFlag(
+          'Proceed carefully',
+          'The base case works, but the high case breaks budget. The deal may still work, but only if scope and execution stay controlled.',
+          'warn'
+        );
+      } else {
+        setFlag(
+          'High-risk deal',
+          'If the base case already strains budget or the high case wipes out the margin, this is more likely a pass than a buy.',
+          'bad'
+        );
+      }
+
+      els.maxOffer.textContent = money(maxOffer);
+      els.allInBaseHeadline.textContent = money(allInBase);
+      els.equityBaseHeadline.textContent = money(equityBase);
+      els.highGapHeadline.textContent = plainMoney(highRiskGap);
+      els.cashBeforeReno.textContent = money(cashBeforeReno);
+      els.closingCostsAmt.textContent = money(closingCostsAmt);
+
+      els.renoLow.textContent = money(renoLow);
+      els.renoBase.textContent = money(renoBase);
+      els.renoHigh.textContent = money(renoHigh);
+
+      els.contLow.textContent = money(contLow);
+      els.contBase.textContent = money(contBase);
+      els.contHigh.textContent = money(contHigh);
+
+      els.carryLow.textContent = money(carryingBuffer);
+      els.carryBase.textContent = money(carryingBuffer);
+      els.carryHigh.textContent = money(carryingBuffer);
+
+      els.closeLow.textContent = money(closingCostsAmt);
+      els.closeBase.textContent = money(closingCostsAmt);
+      els.closeHigh.textContent = money(closingCostsAmt);
+
+      els.purchaseLow.textContent = money(purchasePrice);
+      els.purchaseBase.textContent = money(purchasePrice);
+      els.purchaseHigh.textContent = money(purchasePrice);
+
+      els.allInLow.textContent = money(allInLow);
+      els.allInBase.textContent = money(allInBase);
+      els.allInHigh.textContent = money(allInHigh);
+
+      els.gapLow.textContent = plainMoney(gapLow);
+      els.gapBase.textContent = plainMoney(gapBase);
+      els.gapHigh.textContent = plainMoney(gapHigh);
+
+      els.equityLow.textContent = money(equityLow);
+      els.equityBase.textContent = money(equityBase);
+      els.equityHigh.textContent = money(equityHigh);
+
+      els.multipleLow.textContent = multiple(multipleLow);
+      els.multipleBase.textContent = multiple(multipleBase);
+      els.multipleHigh.textContent = multiple(multipleHigh);
+    }
+
+    function bindScopeEvents(){
+      els.scopeBody.querySelectorAll('input').forEach(el => {
+        el.addEventListener('input', calculate);
+        el.addEventListener('change', calculate);
+      });
+    }
+
+    function resetDefaults(){
+      els.purchasePrice.value = 1050000;
+      els.targetBudget.value = 1250000;
+      els.arv.value = 1325000;
+      els.downPaymentPct.value = 20;
+      els.closingCostsPct.value = 2;
+      els.contingencyPct.value = 15;
+      els.propertySize.value = 1600;
+      els.basementSize.value = 700;
+      els.carryingBuffer.value = 5000;
+      buildScopeTable();
+      bindScopeEvents();
+      calculate();
+    }
+
+    function copySummary(){
+      const text = [
+        'Fixer Upper Cost Calculator Summary',
+        `Recommended max offer: ${els.maxOffer.textContent}`,
+        `Base-case all-in investment: ${els.allInBaseHeadline.textContent}`,
+        `Base-case equity cushion: ${els.equityBaseHeadline.textContent}`,
+        `High-case budget gap: ${els.highGapHeadline.textContent}`,
+        `Decision: ${els.flag.firstChild.textContent.trim()}`
+      ].join('\n');
+
+      navigator.clipboard.writeText(text).then(() => {
+        els.copyBtn.textContent = 'Copied';
+        setTimeout(() => { els.copyBtn.textContent = 'Copy summary'; }, 1200);
+      });
+    }
+
+    Object.values(els).forEach(el => {
+      if (el instanceof HTMLElement && el.tagName === 'INPUT') {
+        el.addEventListener('input', calculate);
+      }
+    });
+
+    els.resetBtn.addEventListener('click', resetDefaults);
+    els.copyBtn.addEventListener('click', copySummary);
+
+    buildScopeTable();
+    bindScopeEvents();
+    calculate();
+  </script>
+</body>
+</html>
